@@ -326,9 +326,9 @@
       <div class="bloque-titulo">Primera reflexión</div>
     </div>
 
-    <div class="pregunta" data-required="true" data-type="checkbox-group">
-      <label class="pregunta-texto">¿Qué emociones predominan cuando piensas en esta situación?<span class="req">*</span></label>
-      <div class="ayuda">Puedes seleccionar varias.</div>
+    <div class="pregunta" data-type="checkbox-group">
+      <label class="pregunta-texto">¿Qué emociones predominan cuando piensas en esta situación?</label>
+      <div class="ayuda">Opcional. Puedes seleccionar varias.</div>
       <div class="opciones">
         <label class="opcion"><input type="checkbox" name="emociones" value="Confusión"><span>Confusión</span></label>
         <label class="opcion"><input type="checkbox" name="emociones" value="Tristeza"><span>Tristeza</span></label>
@@ -369,6 +369,14 @@
       </div>
       <div class="error-msg">Necesitamos tu confirmación para comenzar la investigación.</div>
     </div>
+
+    <div class="pregunta" data-required="true" data-type="checkbox-single">
+      <div class="consentimiento">
+        <input type="checkbox" id="autoriza_datos" name="autoriza_datos">
+        <span>Soy mayor de edad y autorizo el tratamiento de mis datos según la <a href="/politica-de-datos" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Política de tratamiento de datos</a>, incluidos los datos sensibles que decida compartir (salud, emociones o creencias). Compartirlos es opcional.</span>
+      </div>
+      <div class="error-msg">Necesitamos tu autorización para tratar tus datos.</div>
+    </div>
   </section>
 
   <div class="enviar-wrap">
@@ -390,7 +398,7 @@
 
 </main>
 
-<footer>✦ Ousia Essentia · φ</footer>
+<footer>✦ Ousia Essentia · φ<br><a href="/politica-de-datos" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Política de tratamiento de datos</a></footer>
 
 <script src="https://www.paypal.com/sdk/js?client-id=AfhirgDWN_GS49UBBrgF1dlNIhIHACtpAcV2EFzH7vULupuAvnmUfcRKhrLFRAbWNgbNrbqJUdLjvfPz&currency=USD&intent=capture"></script>
 
@@ -467,6 +475,7 @@
       expectativa: form.expectativa.value.trim(),
       info_adicional: form.info_adicional.value.trim(),
       consentimiento: form.consentimiento.checked,
+      autoriza_datos: form.autoriza_datos.checked,
       fecha_envio: new Date().toISOString()
     };
   }

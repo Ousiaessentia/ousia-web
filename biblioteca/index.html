@@ -737,6 +737,7 @@
       <input type="email" id="email-sub" placeholder="tu@correo.com" />
       <button onclick="suscribirse()">Suscribirme</button>
     </div>
+    <label style="display:flex;gap:.65rem;align-items:flex-start;text-align:left;font-size:.76rem;line-height:1.6;margin:0 0 1rem;cursor:pointer;justify-content:center;margin-top:1rem;"><input type="checkbox" id="sub-autoriza" style="margin-top:.25rem;flex-shrink:0;accent-color:#C9A44C"><span>Autorizo el tratamiento de mi correo según la <a href="/politica-de-datos" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Política de tratamiento de datos</a>.</span></label>
     <p class="form-note" id="form-msg">Sin spam. Solo sabiduría cuando la necesitas.</p>
   </div>
 </section>
@@ -746,6 +747,7 @@
   <span class="footer-logo">OUSIA</span>
   <span class="footer-copy">© 2026 Valentina Montoya Londoño · Todos los derechos reservados</span>
   <span class="footer-web">www.ousiaessentia.com</span>
+  <span style="display:block;width:100%;text-align:center;font-size:.68rem;letter-spacing:.08em;margin-top:.8rem;color:#B08F3F"><a href="/politica-de-datos" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Política de tratamiento de datos</a></span>
 </footer>
 
 <!-- MODAL PAYPAL (genérico — reutilizado por ambos ebooks) -->
@@ -777,6 +779,7 @@
     <div id="paypal-button-container"></div>
 
     <div class="modal-security">🔒 Pago 100% seguro procesado por PayPal</div>
+    <p style="font-size:.7rem;line-height:1.6;text-align:center;margin-top:.6rem;color:rgba(245,240,232,.72)">Al comprar autorizas el tratamiento de tus datos según la <a href="/politica-de-datos" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Política de tratamiento de datos</a>.</p>
   </div>
 </div>
 
@@ -947,6 +950,11 @@
     const msg = document.getElementById('form-msg');
     if (!email || !email.includes('@')) {
       msg.textContent = 'Por favor ingresa un correo válido.';
+      msg.style.color = '#E8B857';
+      return;
+    }
+    if (!document.getElementById('sub-autoriza').checked) {
+      msg.textContent = 'Marca la autorización para poder escribirte.';
       msg.style.color = '#E8B857';
       return;
     }

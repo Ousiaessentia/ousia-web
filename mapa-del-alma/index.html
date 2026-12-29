@@ -1174,11 +1174,12 @@
             <textarea class="form-textarea" id="mensaje" placeholder="Cuéntame lo que sientas — no hay respuestas incorrectas."></textarea>
           </div>
 
+          <label style="display:flex;gap:.65rem;align-items:flex-start;text-align:left;font-size:.76rem;line-height:1.6;margin:0 0 1rem;cursor:pointer;color:rgba(245,240,232,.82)"><input type="checkbox" id="autorizaDatos" style="margin-top:.25rem;flex-shrink:0;accent-color:#C9A44C"><span>Soy mayor de edad y autorizo el tratamiento de mis datos según la <a href="/politica-de-datos" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Política de tratamiento de datos</a>, incluidos los datos sensibles que decida compartir (salud, emociones o creencias). Compartirlos es opcional.</span></label>
           <button class="form-submit" onclick="enviarFormulario()">
             Iniciar mi viaje →
           </button>
           <p class="form-nota">
-            Tu información es privada y nunca será compartida con terceros.<br>
+            Tu información es privada y no se vende.<br>
             Te respondo al correo que registraste.
           </p>
         </div>
@@ -1220,6 +1221,7 @@
   </div>
   <span class="footer-diamond">✦ ◇ ○ ◇ ✦</span>
   <span class="footer-copy">© 2026 Valentina Montoya Londoño · Todos los derechos reservados</span>
+  <span style="display:block;width:100%;text-align:center;font-size:.68rem;letter-spacing:.08em;margin-top:.8rem;color:#B08F3F"><a href="/politica-de-datos" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Política de tratamiento de datos</a></span>
 </footer>
 
 <script>
@@ -1243,6 +1245,11 @@
       return;
     }
 
+    if (!document.getElementById('autorizaDatos').checked) {
+      alert('Para continuar necesitamos tu autorización de tratamiento de datos.');
+      return;
+    }
+
     // Deshabilitar botón mientras envía
     const btn = document.querySelector('.form-submit');
     btn.textContent = 'Enviando...';
@@ -1253,7 +1260,7 @@
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nombre, apellido, email, pais, momento, mensaje })
+        body: JSON.stringify({ nombre, apellido, email, pais, momento, mensaje, autorizaDatos: true })
       });
 
       // Mostrar estado de éxito
