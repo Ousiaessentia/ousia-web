@@ -967,7 +967,8 @@
       body: JSON.stringify({
         tipo: 'suscripcion_ebooks',
         email: email,
-        recurso: recursoSeleccionado
+        recurso: recursoSeleccionado,
+        autorizaDatos: true
       })
     }).then(() => {
       msg.textContent = recursoSeleccionado
