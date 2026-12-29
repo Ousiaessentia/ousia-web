@@ -163,6 +163,14 @@
     .marca span small { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+
+  /* botón flotante de WhatsApp */
+  .wa { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: flex; align-items: center; gap: 10px; background: var(--bosque); color: var(--hueso); border: 1px solid var(--dorado-claro); border-radius: 100px; padding: 13px 20px; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 6px 20px rgba(36,59,51,.28); }
+  .wa:hover { background: #1B2D26; }
+  .wa:focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; }
+  .wa svg { width: 20px; height: 20px; flex: none; }
+  footer { padding-bottom: 96px !important; }
+  @media (max-width: 600px) { .wa { padding: 15px; right: 14px; bottom: 14px; } .wa span { display: none; } .wa svg { width: 24px; height: 24px; } }
 </style>
 </head>
 <body>
@@ -316,6 +324,11 @@
 <div class="aviso">
   <div class="wrap">Este contenido es informativo y de acompañamiento de bienestar. No reemplaza la atención médica ni ningún tratamiento. Ante cualquier síntoma o duda sobre tu salud, consulta a tu médico.</div>
 </div>
+
+<a class="wa" href="https://wa.me/573332811051?text=Hola%2C%20Dra.%20Vale.%20Vengo%20de%20tu%20p%C3%A1gina%20y%20quiero%20saber%20m%C3%A1s%20sobre%20tu%20l%C3%ADnea%20de%20medicina%20integrativa." target="_blank" rel="noopener" aria-label="Escribir a la Dra. Vale por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg>
+  <span>WhatsApp</span>
+</a>
 
 <footer>
   <div class="wrap">
