@@ -173,7 +173,7 @@
       <img src="/medicina-integrativa/firma.svg" alt="">
       <span>Dra. Vale<small>Tu médica integrativa</small></span>
     </a>
-    <a class="btn" href="#lista">Unirme a la lista</a>
+    <a class="btn" href="#lista">Lista de espera</a>
   </div>
 </header>
 
@@ -185,8 +185,8 @@
         <h1>Tu cuerpo, tu estrés y tu sueño, <em>explicados con calma.</em></h1>
         <p class="sub">Soy médica. Te explico, en lenguaje claro y con criterio clínico, cómo se conectan tus hábitos, tu descanso y tu mundo interior, y cómo llevarlo a un día a día real.</p>
         <div class="acciones">
-          <a class="btn arcilla" href="#lista">Quiero entrar a la lista</a>
-          <span class="fecha">Recibes el Chequeo de Cuerpo y Alma al apuntarte.</span>
+          <a class="btn arcilla" href="#lista">Ver la lista de espera</a>
+          <span class="fecha">La lista abre pronto.</span>
         </div>
       </div>
       <div class="sello">
@@ -255,12 +255,13 @@
     <div class="wrap">
       <p class="eyebrow">Lista de espera</p>
       <h2>Sé de las primeras en entrar.</h2>
-      <p class="intro">Déjame tus datos y te escribo con tu Chequeo de Cuerpo y Alma y con todo lo que viene para el 21 de enero.</p>
+      <p class="intro">Aquí podrás dejar tus datos para recibir tu Chequeo de Cuerpo y Alma y todo lo que viene.</p>
 
       <div class="formbox" id="formBox">
-        <h3>Quiero entrar a la lista</h3>
-        <p class="nota">Solo te escribiré sobre esta línea. Puedes salir cuando quieras.</p>
-        <form id="esperaForm" novalidate>
+        <h3>La lista abre pronto</h3>
+        <p class="nota">Las inscripciones todavía no están abiertas. Vuelve en unos días.</p>
+        <!-- Lista en pausa: para reabrir, quitar "hidden" del formulario y restaurar los textos. -->
+        <form id="esperaForm" novalidate hidden>
           <div class="hp" aria-hidden="true"><label>No llenar este campo <input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off"></label></div>
 
           <label class="campo" for="nombre">Tu nombre</label>
@@ -284,7 +285,7 @@
           </label>
 
           <p class="error" id="error" role="alert" hidden></p>
-          <button class="btn" type="submit" id="enviar">Unirme a la lista</button>
+          <button class="btn" type="submit" id="enviar" disabled>Unirme a la lista</button>
         </form>
         <div class="exito" id="exito" hidden>
           <p>Listo, ya estás en la lista.</p>
